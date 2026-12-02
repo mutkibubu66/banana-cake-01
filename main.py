@@ -47,6 +47,15 @@ def validate_recipe(text):
             "recipe must be %d-%d characters, got %d"
             % (MIN_CHARS, MAX_CHARS, len(text))
         )
+    # The brief requires one pound each of flour, butter, sugar, eggs
+    # and very ripe bananas, plus two variations and three tips.
+    for ingredient in ("flour 1 lb", "butter 1 lb", "sugar 1 lb",
+                       "eggs 1 lb", "bananas 1 lb"):
+        if ingredient not in text:
+            raise ValueError("recipe is missing ingredient: %s" % ingredient)
+    for section in ("Variations:", "Tips:"):
+        if section not in text:
+            raise ValueError("recipe is missing section: %s" % section)
     return text
 
 
